@@ -1,5 +1,5 @@
-<?php require view_partial('header.php');
-require view_partial('nav.php');
+<?php  view_partial('header.php');
+ view_partial('nav.php');
 ?>
 <div class="text">
     <h2>Past Feedbacks</h2>
@@ -9,16 +9,16 @@ require view_partial('nav.php');
         <?php if (empty($feedbacks)): ?>
             <p style="text-align: center;color:red;">There is no feedbacks</p>
         <?php endif; ?>
-        <?php foreach ($feedbacks as $feedback): ?>
+        <?php foreach($feedbacks as $feedback): ?>
             <a href="/feedback?id=<?=$feedback['id'];?>" class="box">
                 <p class="info"><?php echo $feedback['body']; ?></p>
                 <?php $formatted_time = date('d M, Y - h:i A', strtotime($feedback['time'])) ?>
-                <p class="writer"><?php echo "By " .($db->query("SELECT name FROM users WHERE id =?",[$feedback['user_id']])->find())['name']. " on " . $formatted_time; ?></p>
+                <p class="writer"><?php echo "By " .$feedback['name']. " on " . $formatted_time; ?></p>
 
             </a>
         <?php endforeach; ?>
     </div>
 </div>
 </div>
-<?php require view_partial('footer.php');
+<?php  view_partial('footer.php');
 ?>

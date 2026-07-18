@@ -1,7 +1,6 @@
 <?php
 
 use Core\Response;
-use Core\router;
 
 function urlIs($value)
 {
@@ -25,11 +24,12 @@ function base_path($path)
 {
     return BASE_PATH . $path;
 }
-function view($path)
+function view($path, $attributes = [])
 {
-    return base_path('views/' . $path);
+    extract($attributes);
+    require base_path('views/' . $path);
 }
 function view_partial($path)
 {
-    return view('partials/' . $path);
+    require base_path('views/partials/' . $path);
 }

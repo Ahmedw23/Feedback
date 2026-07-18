@@ -1,5 +1,5 @@
-<?php require view_partial('header.php');
-require view_partial('nav.php'); 
+<?php  view_partial('header.php');
+ view_partial('nav.php'); 
 ?>
 
 <div class="img">
@@ -13,7 +13,7 @@ require view_partial('nav.php');
 </div>
 <div class="form">
     <div class="container">
-        <form action="/" method="post">
+        <form action="/feedbacks" method="post">
             <div class="input">
                 <label for="">Name</label>
                 <input name="name" type="text" class="<?php echo $errors['name'] ? 'is-invalid' : null; ?>" value="<?= $_POST['name']??''?>">
@@ -37,5 +37,5 @@ require view_partial('nav.php');
         </form>
 
     </div>
-    <?php require view_partial('footer.php');
+    <?php  view_partial('footer.php');
     ?>

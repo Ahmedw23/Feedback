@@ -1,6 +1,6 @@
-<?php require view_partial('header.php'); 
+<?php  view_partial('header.php'); 
  
-require view_partial('nav.php'); ?>
+ view_partial('nav.php'); ?>
 
 <div class="text">
                 <h2>Sorry</h2>
@@ -9,5 +9,5 @@ require view_partial('nav.php'); ?>
             </div>
         </div>
     </div>
-    <?php require view_partial('footer.php');
+    <?php  view_partial('footer.php');
 ?>

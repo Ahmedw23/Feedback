@@ -1,6 +1,9 @@
 <?php
-use Core\Response;
-class Database{
+
+namespace Core;
+use PDO;
+class Database
+{
 
     public $conn;
     public $statement;
