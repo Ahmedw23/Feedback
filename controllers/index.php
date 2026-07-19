@@ -1,4 +1,6 @@
 <?php
  view('index.view.php',[
-    'errors' => []
+    'errors' => ['name'=>'',
+    'email'=>'',
+    'body'=>'']
 ]);

@@ -51,4 +51,3 @@ if (isset($_POST['send'])) {
     'errors' => $errors
 ]);
 
-// die();
