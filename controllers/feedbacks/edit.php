@@ -1,7 +1,7 @@
 <?php
 use Core\App;
 use Core\Database;
-$currentUserId=8;
+$currentUserId=$_SESSION['user']['user_id'];
 $db = App::resolve("Core\Database");
 
 $feedback = $db->query('SELECT * FROM feedback WHERE id=?',[$_GET['id']])->findOrFail();

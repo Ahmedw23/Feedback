@@ -2,7 +2,7 @@
 use Core\App;
 use Core\Database;
 use Core\Validator;
-$currentUserId=8;
+$currentUserId=$_SESSION['user']['user_id'];
 
 $db = App::resolve(Database::class);
 $feedback = $db->query('SELECT * FROM feedback WHERE id=?',[$_POST['id']])->findOrFail();

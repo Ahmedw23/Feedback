@@ -1,5 +1,11 @@
 <?php
 
+use Core\Response;
+
+if(!isset($_SESSION['user']['user_id'])){
+    abort(Response::FORBIDDEN);
+}
+
 use Core\App;
 use Core\Database;
 use Core\Validator;
@@ -28,21 +34,11 @@ if (isset($_POST['send'])) {
 
     if (empty($errors)) {
         try {
-            $db->conn->beginTransaction(); // Start a transaction => all queries will be executed or none of them will be executed 
-            $stmt_user = $db->conn->prepare("INSERT INTO users (name,email) VALUES (?,?)");
-            $stmt_user->execute([$name, $email]);
-
-            // Get the ID of the newly inserted user
-            $user_id = $db->conn->lastInsertId();
-
             $stmt_feedback = $db->conn->prepare("INSERT INTO feedback (body,user_id) VALUES (?,?)");
-            $stmt_feedback->execute([$body,$user_id]);
-
-            $db->conn->commit(); // Commit the transaction => all queries will be executed
+            $stmt_feedback->execute([$body,$_SESSION['user_id']]);
             header("Location: /feedbacks");
             exit;
         } catch (PDOException $e) {
-            $db->conn->rollBack(); // Rollback the transaction => none of the queries will be executed
             echo 'Error ' . $e->getMessage();
         }
     }
