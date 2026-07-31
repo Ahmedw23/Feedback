@@ -1,6 +1,6 @@
 <?php  view_partial('header.php');
  view_partial('nav.php'); 
- use Core\Auth;
+ use Core\User;
  $errors =['name'=>'',
  'email'=>'',
  'body'=>''];
@@ -11,7 +11,7 @@
 </div>
 <div class="text">
     <h2>Feedback</h2>
-    <p>Hello <?php echo Auth::user()['name'] ?? 'Guest'; ?></p>
+    <p>Hello <?php echo User::user()['name'] ?? 'Guest'; ?></p>
     <p>Leave feedback for Ahmed</p>
 </div>
 </div>
@@ -22,12 +22,12 @@
         <form action="/feedbacks" method="post">
             <div class="input">
                 <label for="">Name</label>
-                <input readonly name="name" type="text" class="<?php echo $errors['name'] ? 'is-invalid' : null; ?>" value="<?php echo Auth::user()['name'] ?? 'Guest'; ?>">
+                <input readonly name="name" type="text" class="<?php echo $errors['name'] ? 'is-invalid' : null; ?>" value="<?php echo User::user()['name'] ?? 'Guest'; ?>">
                 <?php echo $errors['name'] ? "<p class='err_msg invalid-feedback'>" . $errors['name'] . "</p>" : null; ?>
             </div>
             <div class="input">
                 <label for="">Email</label>
-                <input readonly name="email" type="email" class="<?php echo $errors['email'] ? 'is-invalid' : null; ?>" value="<?php echo Auth::user()['email'] ?? 'Guest'.random_int(1, 1000).'@example.com'; ?>">
+                <input readonly name="email" type="email" class="<?php echo $errors['email'] ? 'is-invalid' : null; ?>" value="<?=User::user()['email']?>">
                 <?php echo $errors['email'] ? "<p class='err_msg invalid-feedback'>" . $errors['email'] . "</p>" : null; ?>
 
             </div>

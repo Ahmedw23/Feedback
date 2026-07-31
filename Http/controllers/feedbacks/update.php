@@ -19,6 +19,5 @@ if (count($errors)){
 }
 
     $db->query('UPDATE feedback SET body=? WHERE id=?',[$_POST['body'],$_POST['id']]);
-    header("Location: /feedback?id={$feedback['id']}");
-    exit;
+    redirect("/feedback?id=".$feedback['id']);
 ?>

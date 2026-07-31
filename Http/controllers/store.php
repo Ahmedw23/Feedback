@@ -36,8 +36,8 @@ if (isset($_POST['send'])) {
         try {
             $stmt_feedback = $db->conn->prepare("INSERT INTO feedback (body,user_id) VALUES (?,?)");
             $stmt_feedback->execute([$body,$_SESSION['user_id']]);
-            header("Location: /feedbacks");
-            exit;
+            redirect('/');
+
         } catch (PDOException $e) {
             echo 'Error ' . $e->getMessage();
         }

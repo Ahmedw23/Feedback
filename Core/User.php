@@ -2,7 +2,7 @@
 
 namespace Core;
 
-class Auth{
+class User{
     public static function user(){
         if(! isset($_SESSION['user']['user_id'])){
             return null;

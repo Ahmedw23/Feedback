@@ -1,5 +1,6 @@
 <?php
 
+use Core\Authenticator;
 use Core\Validator;
 use Core\APP;
 use Core\Database;
@@ -37,8 +38,7 @@ if (!empty($errors)){
         $db->query('INSERT INTO users (name, email, password) VALUES (?, ?, ?)', [$name, $email, password_hash($password, PASSWORD_DEFAULT)]);
         $user_id= $db->conn->lastInsertId();
         $_SESSION['user']['user_id'] = $user_id;
-        login($user);
-        header('Location: /');
-        exit();
-    }
+        (new Authenticator())->login($user);
+        redirect('/');
+        }
 }

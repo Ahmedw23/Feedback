@@ -12,18 +12,6 @@ function authorize($condition, $status = Response::FORBIDDEN)
         abort($status);
     }
 }
-function login($user){
-    $_SESSION['user'] = [
-        'user_id' => $user['id']
-    ];
-    session_regenerate_id(true);
-}
-function logout(){
-    $_SESSION =[];
-session_destroy();
-setcookie('PHPSESSID','', time()-3600);
-
-}
 function abort($status = Response::NOT_FOUND)
 {
     http_response_code($status);
@@ -44,4 +32,9 @@ function view($path, $attributes = [])
 function view_partial($path)
 {
     require base_path('views/partials/' . $path);
+}
+function redirect($path){
+    header("location: {$path}");
+        exit();
+
 }
