@@ -1,6 +1,5 @@
 <?php 
+use Core\Session;
 view('sessions/create.view.php',
-['errors'=>[
-    'email'=>'',
-    'password'=>''
-]]);
+['errors'=> Session::get('errors') ?? []
+]);

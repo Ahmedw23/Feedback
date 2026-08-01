@@ -1,5 +1,10 @@
 <?php
+
+use Core\Session;
+
 session_start();
+error_log('BEFORE: ' . json_encode($_SESSION['_flash'] ?? null));
+
 const BASE_PATH = __DIR__ . "/../";
 require BASE_PATH . 'functions/function.php';
 spl_autoload_register(function ($class) {
@@ -15,3 +20,5 @@ $method = $_POST['_method'] ?? $_SERVER['REQUEST_METHOD'];
 
 $router = require base_path('routes.php');
 $router->route($uri, $method);
+Session::unflash();
+error_log('AFTER unflash: ' . json_encode($_SESSION['_flash'] ?? null));

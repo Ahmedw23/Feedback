@@ -23,10 +23,7 @@ class Authenticator
     }
     
     public function logout(){
-        $_SESSION =[];
-    session_destroy();
-    setcookie('PHPSESSID','', time()-3600);
-    
+        Session::destroy();
     }
 }
 
