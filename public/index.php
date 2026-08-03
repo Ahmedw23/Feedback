@@ -19,6 +19,14 @@ $uri = parse_url($_SERVER['REQUEST_URI'])['path'];
 $method = $_POST['_method'] ?? $_SERVER['REQUEST_METHOD'];
 
 $router = require base_path('routes.php');
+try {
 $router->route($uri, $method);
+}catch (\Core\ValidationException $exception){
+    Session::flash('errors',$exception->errors);
+    Session::flash('old',[
+        'email'=> $exception->old['email']
+    ]);
+    return redirect($_SERVER['HTTP_REFERER']);
+}
 Session::unflash();
 error_log('AFTER unflash: ' . json_encode($_SESSION['_flash'] ?? null));
