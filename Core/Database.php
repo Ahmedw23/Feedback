@@ -7,9 +7,9 @@ class Database
 
     public $conn;
     public $statement;
-    public function __construct($config,$username, $password){
+    public function __construct($config){
     $dsn=("mysql:".http_build_query($config,"",";"));
-    $this->conn = new PDO($dsn,$username,$password,[PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+    $this->conn = new PDO($dsn,$config['username'],$config['password'],[PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
     }
     public function query($query, $params=[]){
         $this->statement = $this->conn->prepare($query);

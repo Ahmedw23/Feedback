@@ -1,3 +1,9 @@
+<?php
+
+use Core\User;
+use Laravolt\Avatar\Avatar;
+
+?>
  <div class="header">
         <div class="container">
             <div class="logo">
@@ -11,7 +17,7 @@
                     <div class="register">
                         <?php if($_SESSION['user']['user_id']??null):?>
                         <div class="avatar">
-                            <img src="/skills-01.jpg" alt="">
+                            <img src="<?=(new Avatar)->create(User::user()['name'])->toBase64();?>" alt="">
                         </div>
                         <a href="/logout" class="btn btn-dark">Log out</a>
                         <?php else: ?>
